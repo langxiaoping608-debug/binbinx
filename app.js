@@ -577,7 +577,7 @@ function initRouteMap() {
   const mapNode = document.querySelector("#routeMap");
   if (!mapNode || !window.L) {
     if (mapNode) {
-      mapNode.innerHTML = `<div class="map-fallback">手机离线版不加载在线地图；请查看左侧路线列表。</div>`;
+      mapNode.innerHTML = `<div class="map-fallback">地图组件加载中；若网络受限，请查看左侧路线列表。</div>`;
     }
     return;
   }
