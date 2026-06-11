@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>吉隆坡机场 3D 内部地图</title>
+    <link rel="stylesheet" href="airport-map.css" />
+  </head>
+  <body>
+    <header class="map-shell-header">
+      <nav class="topbar" aria-label="机场地图导航">
+        <a class="brand" href="index.html" aria-label="返回旅行行程页">
+          <span class="brand-mark">KUL</span>
+          <span>KLIA 3D Airport Desk</span>
+        </a>
+        <div class="top-actions">
+          <a class="ghost-btn" href="index.html"><i class="fa-solid fa-route"></i> 返回行程</a>
+          <button id="resetView" class="solid-btn" type="button"><i class="fa-solid fa-crosshairs"></i> 重置视角</button>
+        </div>
+      </nav>
+
+      <section class="map-hero">
+        <p class="eyebrow">Kuala Lumpur International Airport</p>
+        <h1>吉隆坡机场内部 3D 分层地图</h1>
+        <p>简化导览型 3D 地图，用中文标注航站楼、楼层、出发、到达、行李、交通、商店与服务区。可拖动旋转、缩放、平移，并按图层查看。</p>
+      </section>
+    </header>
+
+    <main class="airport-workspace">
+      <aside class="control-panel" aria-label="地图控制面板">
+        <section class="panel-block">
+          <span class="card-label">Terminal</span>
+          <h2>航站楼</h2>
+          <div class="segmented" role="group" aria-label="航站楼切换">
+            <button class="segment active" type="button" data-terminal="t1">T1 主航站楼</button>
+            <button class="segment" type="button" data-terminal="t2">T2 低成本航站楼</button>
+          </div>
+        </section>
+
+        <section class="panel-block">
+          <span class="card-label">Floor</span>
+          <h2>楼层剖面</h2>
+          <label class="floor-slider">
+            <span id="floorLabel">全部楼层</span>
+            <input id="floorRange" type="range" min="0" max="5" value="0" />
+          </label>
+          <p class="hint">拖动楼层滑块可单独看某一层；0 为全部楼层。</p>
+        </section>
+
+        <section class="panel-block">
+          <span class="card-label">Layers</span>
+          <h2>分层开关</h2>
+          <div id="layerToggles" class="layer-list"></div>
+        </section>
+
+        <section class="panel-block">
+          <span class="card-label">Search</span>
+          <h2>快速定位</h2>
+          <label class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="mapSearch" type="search" placeholder="搜索：值机、行李、KLIA Ekspres..." />
+          </label>
+          <div id="searchResults" class="search-results"></div>
+        </section>
+      </aside>
+
+      <section class="map-stage-card">
+        <div class="stage-toolbar">
+          <div>
+            <p class="eyebrow" id="activeTerminalLabel">Terminal 1</p>
+            <h2 id="activeTerminalTitle">KLIA T1 主航站楼</h2>
+          </div>
+          <div class="view-switch" role="group" aria-label="地图视图切换">
+            <button class="view-btn active" type="button" data-view="3d"><i class="fa-solid fa-cube"></i> 3D立体</button>
+            <button class="view-btn" type="button" data-view="2d"><i class="fa-solid fa-layer-group"></i> 2D分层</button>
+          </div>
+          <div class="legend">
+            <span><i class="swatch departures"></i> 出发</span>
+            <span><i class="swatch arrivals"></i> 到达</span>
+            <span><i class="swatch departure-flow"></i> 国际出发轨迹</span>
+            <span><i class="swatch arrival-flow"></i> 国际到达轨迹</span>
+            <span><i class="swatch transport"></i> 交通</span>
+            <span><i class="swatch services"></i> 服务</span>
+          </div>
+        </div>
+
+        <div id="airportCanvas" class="airport-canvas" aria-label="可移动 3D 机场地图"></div>
+        <div id="layerDiagram" class="layer-diagram hidden" aria-label="2D机场分层示意图"></div>
+
+        <div class="interaction-strip">
+          <span><i class="fa-solid fa-arrows-rotate"></i> 3D拖动旋转</span>
+          <span><i class="fa-solid fa-layer-group"></i> 2D按楼层展开</span>
+          <span><i class="fa-solid fa-magnifying-glass-plus"></i> 支持缩放查看</span>
+          <span><i class="fa-solid fa-location-dot"></i> 点击区域看说明</span>
+        </div>
+      </section>
+
+      <aside class="info-panel">
+        <section class="info-card">
+          <span class="card-label">Selected Area</span>
+          <h2 id="selectedTitle">选择一个区域</h2>
+          <p id="selectedDescription">点击 3D 地图上的区域，可查看该区域的中文说明、所在楼层和出行提醒。</p>
+          <dl id="selectedMeta" class="meta-list"></dl>
+        </section>
+
+        <section class="info-card">
+          <span class="card-label">Passenger Flow</span>
+          <h2>典型旅客动线</h2>
+          <ol id="flowList" class="flow-list"></ol>
+        </section>
+
+        <section class="info-card source-card">
+          <span class="card-label">Sources</span>
+          <h2>参考来源</h2>
+          <p>信息核验日期：2026年6月10日。官方页面当前使用 KLIA Terminal 1 / KLIA Terminal 2 命名。本图为旅行导览用简化模型，实际柜台、登机口、安检位置和接驳方式以机场现场、航司通知和官方地图为准。</p>
+          <a href="https://www.malaysiaairports.com.my/en/klia1/map" target="_blank" rel="noreferrer">Malaysia Airports: KLIA T1 Map</a>
+          <a href="https://www.malaysiaairports.com.my/en/klia2/map" target="_blank" rel="noreferrer">Malaysia Airports: KLIA T2 Map</a>
+          <a href="https://www.malaysiaairlines.com/us/en/travel-info/klia-terminal-1-passenger-journey.html" target="_blank" rel="noreferrer">Malaysia Airlines: KLIA Terminal 1 Journey</a>
+        </section>
+      </aside>
+    </main>
+
+    <script src="airport-map-offline.js"></script>
+  </body>
+</html>

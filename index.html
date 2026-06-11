@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>杭州至吉隆坡奢享行程</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="topbar" aria-label="行程导航">
+        <a class="brand" href="#top" aria-label="返回行程首页">
+          <span class="brand-mark">KL<span class="cn-mark">吉隆坡</span></span>
+          <span>Prestige Travel Desk（高端旅行服务台）</span>
+        </a>
+        <div class="top-actions">
+          <a class="ghost-btn" href="malaysia-entry-guide.html">入境指南</a>
+          <a class="ghost-btn" href="t2-video-guide.html">T2（2号航站楼）视频重点</a>
+          <button id="printBtn" class="ghost-btn" type="button">打印行程</button>
+          <button id="saveBtn" class="solid-btn" type="button">收藏方案</button>
+        </div>
+      </nav>
+
+      <section id="top" class="hero-content">
+        <div class="hero-copy">
+          <p class="eyebrow">2026.08.15 - 2026.08.20 · 杭州出发</p>
+          <h1>杭州至吉隆坡奢享行程</h1>
+          <p class="hero-lede">按 15 分钟精细度编排，兼顾航班衔接、热门景点预约、城市动线、餐饮体验与导游缓冲时间。</p>
+          <div class="flight-strip" aria-label="航班摘要">
+            <div>
+              <span>去程</span>
+              <strong>8月15日 23:40</strong>
+              <small>杭州 → 吉隆坡</small>
+            </div>
+            <div>
+              <span>返程</span>
+              <strong>8月20日 17:30</strong>
+              <small>吉隆坡 → 杭州</small>
+            </div>
+            <div>
+              <span>规划精度</span>
+              <strong>15 分钟</strong>
+              <small>每段均留交通与休息缓冲</small>
+            </div>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <span class="card-label">导游总览</span>
+          <h2>5晚6天城市轻奢节奏</h2>
+          <p>首日夜航，次日晨抵达。行程采取“上午核心景点、午后室内降温、傍晚城市景观、夜间美食”的节奏。</p>
+          <dl>
+            <div><dt>建议酒店</dt><dd>KLCC（吉隆坡城中城）/ Bukit Bintang（武吉免登）</dd></div>
+            <div><dt>主要交通</dt><dd>Grab（网约车）+ 步行 + MRT/LRT（地铁/轻轨）</dd></div>
+            <div><dt>重点预约</dt><dd>双子塔、KL Tower（吉隆坡塔）、Aquaria（水族馆）</dd></div>
+          </dl>
+        </aside>
+      </section>
+    </header>
+
+    <main>
+      <section class="controls-panel" aria-label="行程控制">
+        <div class="day-tabs" id="dayTabs"></div>
+        <div class="tool-row">
+          <label class="search-box">
+            <input id="searchInput" type="search" placeholder="搜索景点、交通、美食..." />
+          </label>
+          <div class="filters" id="filters" aria-label="类型筛选"></div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <article class="itinerary">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow" id="activeDateLabel">DAY 1（第1天）</p>
+              <h2 id="activeTitle">夜航启程</h2>
+            </div>
+            <p id="activeSummary">从杭州从容出发，控制机场与夜航节奏。</p>
+          </div>
+
+          <section class="route-map-panel" aria-label="今日简易行程动态地图">
+            <div class="route-map-copy">
+              <p class="eyebrow">Route Map（路线地图）</p>
+              <h3>今日行程动态地图</h3>
+            <p id="mapSummary">切换日期后，地图会同步显示当天主要移动路线。</p>
+            <ol id="mapStops" class="map-stops"></ol>
+            <p class="map-source-note">地图底图来源：OpenStreetMap（开放街图），交互组件：Leaflet（网页地图组件）。</p>
+            </div>
+            <div id="routeMap" class="route-map" role="img" aria-label="行程路线地图"></div>
+          </section>
+
+          <div id="spotlights" class="spotlights" aria-label="今日景点配图"></div>
+          <div id="timeline" class="timeline" aria-live="polite"></div>
+        </article>
+
+        <aside class="concierge">
+          <div class="concierge-card">
+            <span class="card-label">今日管家提示</span>
+            <h3 id="tipTitle">出发日</h3>
+            <p id="tipBody">护照、电子签/入境卡、机票、酒店订单统一放入随身包。</p>
+          </div>
+
+          <div class="concierge-card compact">
+            <h3>今日指标</h3>
+            <div class="metric-grid">
+              <div><span>行程段</span><strong id="metricItems">0</strong></div>
+              <div><span>交通</span><strong id="metricTransport">0</strong></div>
+              <div><span>休息</span><strong id="metricRest">0</strong></div>
+              <div><span>预算</span><strong id="metricBudget">RM 0（马币）</strong></div>
+            </div>
+          </div>
+
+          <div class="concierge-card transport-card">
+            <h3>今日交通方案</h3>
+            <div id="transportPlan" class="transport-plan"></div>
+          </div>
+
+          <div class="concierge-card metro-card">
+            <h3>吉隆坡地铁方案</h3>
+            <p>适合市区中短途，机场与远郊可作为备选；赶飞机和长途日仍优先 Grab/包车。</p>
+            <div id="metroPlan" class="metro-plan"></div>
+          </div>
+
+          <div class="concierge-card glossary-card">
+            <h3>英文简称速查</h3>
+            <dl>
+              <div><dt>KLIA</dt><dd>吉隆坡国际机场</dd></div>
+              <div><dt>KLCC</dt><dd>吉隆坡城中城</dd></div>
+              <div><dt>Grab</dt><dd>东南亚常用网约车平台</dd></div>
+              <div><dt>MRT / LRT</dt><dd>大众捷运 / 轻轨</dd></div>
+              <div><dt>TRX</dt><dd>敦拉萨国际贸易中心商圈</dd></div>
+              <div><dt>KL Tower</dt><dd>吉隆坡塔</dd></div>
+            </dl>
+          </div>
+
+          <div class="concierge-card">
+            <h3>预订与核验</h3>
+            <ul class="checklist">
+              <li><button type="button" class="check-btn" data-check="passport"></button><span>护照有效期、马来西亚入境资料</span></li>
+              <li><button type="button" class="check-btn" data-check="hotel"></button><span>KLCC 或武吉免登酒店确认单</span></li>
+              <li><button type="button" class="check-btn" data-check="tickets"></button><span>双子塔与 KL Tower 预约时段</span></li>
+              <li><button type="button" class="check-btn" data-check="ride"></button><span>Grab 账号、现金 RM、小额银行卡</span></li>
+            </ul>
+          </div>
+
+          <div class="concierge-card source-card">
+            <h3>营业信息依据</h3>
+            <p>页面已参考景点官方营业信息；实际出行前仍建议按预约日期二次确认。</p>
+            <a href="https://www.petronastwintowers.com.my/plan-your-visit/admission-ticketing/" target="_blank" rel="noreferrer">PETRONAS Twin Towers（双子塔）</a>
+            <a href="https://kltower.com.my/about-us/" target="_blank" rel="noreferrer">KL Tower（吉隆坡塔）</a>
+            <a href="https://aquariaklcc.com/" target="_blank" rel="noreferrer">Aquaria KLCC（吉隆坡城中城水族馆）</a>
+            <a href="https://centralmarket.com.my/" target="_blank" rel="noreferrer">Central Market（中央艺术坊）</a>
+            <a href="https://www.kliaekspres.com/products-fares/klia-ekspres/" target="_blank" rel="noreferrer">KLIA Ekspres（机场快线）</a>
+            <a href="https://myrapid.com.my/bus-train/rapid-kl/lrt/" target="_blank" rel="noreferrer">Rapid KL LRT（吉隆坡轻轨）</a>
+            <a href="https://klcctheplace.com.my/getting-here/" target="_blank" rel="noreferrer">KLCC Getting Here（吉隆坡城中城交通指南）</a>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js?v=english-cn-20260611-3"></script>
+  </body>
+</html>
